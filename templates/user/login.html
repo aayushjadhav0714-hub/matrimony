@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Match - Login</title>
+
+    <style>
+        input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #fbd3e9, #ffe6ec);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background: white;
+            width: 350px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .login-container h2 {
+            color: #b76e79;
+            margin-bottom: 30px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-box label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .input-box input:focus {
+            border-color: #b76e79;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #b76e79;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #a25b67;
+        }
+
+        .register-link {
+            margin-top: 15px;
+            display: block;
+            color: #b76e79;
+            text-decoration: none;
+        }
+
+        .register-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Decorative Hearts */
+        .heart {
+            position: absolute;
+            color: #ff6f91;
+            font-size: 20px;
+        }
+
+        .heart1 { top: -10px; left: -10px; }
+        .heart2 { bottom: -10px; right: -10px; }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="heart heart1">❤</div>
+        <div class="heart heart2">❤</div>
+
+        <h2>💍 Perfect Match Login</h2>
+
+        <form action="/send_otp" method="POST">
+            <div class="input-box">
+                <input type="text" name="ID" placeholder="Enter Matrimony ID">
+            </div>
+
+            <div class="input-box">
+                 <input type="text" name="phone" placeholder="Enter phone number">
+            </div>
+
+            <button type="submit">Get OTP</button>
+        </form>
+        <a href="registration.html" class="register-link">Don't have an account? Register</a>
+    </div>
+</body>
+</html>

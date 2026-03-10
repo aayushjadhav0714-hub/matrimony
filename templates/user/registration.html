@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Match - Registration</title>
+
+    <style>
+        input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ffe6ec, #fbd3e9);
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 600px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #b76e79;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #b76e79;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #b76e79;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #a25b67;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>💍 Create Your Matrimony Profile</h2>
+
+    <form action="/save_registration" method="POST" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>ID</label>
+            <input type="text" name="ID">
+        </div>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Martial Status</label>
+                <select name="martial_status" required>
+                    <option value="">Select</option>
+                    <option>Never Married</option>
+                    <option>Divorced</option>
+                    <option>Widowed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Caste</label>
+                <input type="text" name="caste" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>phone</label>
+                <input type="text" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label>Upload Profile Picture</label>
+                <input type="file" accept="image/*" name="pic" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <label>Education</label>
+                <input type="text" name="education" required>
+            </div>
+
+            <div class="form-group">
+                <label>Occupation</label>
+                <input type="text" name="occupation" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea rows="3" name="address" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" required>
+        </div>
+
+        <hr>
+
+        <h3 style="color:#b76e79;">💖 Partner Preferences</h3>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Expected Caste</label>
+                <input type="text" name="exp_caste">
+            </div>
+
+            <div class="form-group">
+                <label>Expected Occupation</label>
+                <input type="text" name="exp_occup">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Maximum Age Difference (Years)</label>
+            <input type="number" name="age_diff">
+        </div>
+
+        <button type="submit" class="submit-btn">Register</button>
+
+    </form>
+</div>
+
+</body>
+</html>

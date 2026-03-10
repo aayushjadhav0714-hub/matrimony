@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - Perfect Match Matrimony</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+    input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(rgba(255,192,203,0.6), rgba(255,228,225,0.6)),
+    url("{{ url_for('static', filename='images/bg23.jpg') }}");
+
+    background-size:cover;
+    background-position:center;
+}
+
+/* Overlay */
+
+.overlay{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Login Box */
+
+.login-box{
+    background:#fff5f7;
+    padding:40px;
+    width:350px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Title */
+
+.login-box h2{
+    margin-bottom:20px;
+    color:#c2185b;
+}
+
+/* Website title */
+
+.website-title{
+    font-size:24px;
+    font-weight:bold;
+    margin-bottom:10px;
+    color:#880e4f;
+}
+
+/* Input fields */
+
+.input-box{
+    margin:15px 0;
+    position:relative;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #f3c4cf;
+    border-radius:6px;
+    outline:none;
+    background:#fff;
+}
+
+/* Icons */
+
+.input-box i{
+    position:absolute;
+    right:10px;
+    top:12px;
+    color:#c2185b;
+}
+
+/* Button */
+
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:#d81b60;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#ad1457;
+}
+
+/* Focus effect */
+
+.input-box input:focus{
+    border-color:#d81b60;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="login-box">
+
+<div class="website-title">Perfect Match Matrimony</div>
+
+<h2>Admin Login</h2>
+
+{% if message %}
+<div style="background:#ffd6d6;color:#b30000;padding:10px;border-radius:5px;magin-bottom:15px">
+    {{ message }}
+</div>
+{% endif %}
+
+<form method="POST" metgod="POST" action="{{ url_for('adminlogin') }}">
+
+<div class="input-box">
+<input type="text" name="username" placeholder="Admin Username" required>
+<i class="fa fa-user"></i>
+</div>
+
+<div class="input-box">
+<input type="password" name="password" placeholder="Password" required>
+<i class="fa fa-lock"></i>
+</div>
+
+<button class="login-btn">Login</button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

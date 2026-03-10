@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomePage</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #fdf6f0, #fde2e4);
+        }
+	 .navbar {
+    background: linear-gradient(to right, #ff4d6d, #ff758f);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.logo img {
+    height: 105px;
+    width: 280px;
+}
+
+.nav-links a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 800;
+    font-size: 22px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+}
+
+/* Underline Animation */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 0%;
+    height: 3px;
+    background: white;
+    transition: 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 10px;
+}
+
+.nav-links a:hover::after {
+    width: 60%;
+}
+
+/* Active Tab Highlight */
+.nav-links a.active {
+    background: white;
+    color: #ff4d6d;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            padding: 25px;
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .profile-card img {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .details h3 {
+            color: #b76e79;
+            margin-bottom: 10px;
+        }
+
+        .details p {
+            margin: 6px 0;
+            color: #444;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            background: #b76e79;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+        }
+
+      footer {
+            text-align: center;
+            padding: 15px;
+            background: #b76e79;
+            color: white;
+            margin-top: 50px;
+        }
+	.stats-footer {
+  background-color: #f4f4f4;
+  padding: 30px 0;
+  border-top: 1px solid #e0e0e0;
+}
+
+.stats-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 250px;
+}
+
+.stat-icon {
+  font-size: 32px;
+}
+
+.stat-text h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000;
+}
+
+.stat-text p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+	h1 {
+            text-align: center;
+            padding: 40px 0 10px;
+            color: #b76e79;
+        }
+
+        .stories-container {
+            width: 90%;
+            margin: auto;
+            padding-bottom: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .story-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .couple-name {
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #b76e79;
+        }
+	.video-section {
+            padding: 50px 10%;
+            text-align: center;
+        }
+
+        .video-section h1 {
+            color: #b76e79;
+            margin-bottom: 40px;
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: 250px;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+	/* Popup Background */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Popup Box */
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            animation: popupAnimation 0.4s ease;
+        }
+
+        .popup-content h2 {
+            color: #b76e79;
+            margin-bottom: 10px;
+        }
+
+        .popup-content p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: #b76e79;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .close-btn:hover {
+            background: #a25b67;
+        }
+
+        @keyframes popupAnimation {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+	/* GRID CONTAINER */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #ff4d6d;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            line-height: 28px;
+        }
+
+        /* Highlight Card */
+        .highlight {
+            border-left: 6px solid #ff4d6d;
+            background: #fff5f7;
+        }
+
+        /* Button */
+        .center {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .start-btn {
+            background: #ff4d6d;
+            color: white;
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 18px;
+        }
+
+        .start-btn:hover {
+            background: #e63e60;
+        }
+	.slider img {
+			animation:slide 1s infinite alternative;
+		    }
+	.slider-section{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:10px;
+    padding:60px 40px;
+    flex-wrap:nowrap;   /* Important */
+}
+
+/* Profile Card */
+.profile-card{
+    flex: 0 0 16%;   /* 100% / 6 = 16% approx */
+    height:300px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Alternate Up Down */
+.profile-card:nth-child(even){
+    margin-top:0.1px;
+}
+
+.profile-card:nth-child(odd){
+    margin-top:-50px;
+}
+
+/* Image */
+.profile-card img{
+    width:105%;
+    height:105%;
+    object-fit:cover;
+}
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+   <div class="logo">
+    <img src="/static/images/logo2.jpeg" alt="Perfect Match Logo">
+</div>
+    <div class="nav-links">
+        <a href="/homepage">Home</a>
+        <a href="/Groom">Groom</a>
+        <a href="/Bride">Bride</a>
+        <a href="/Search">Search</a>
+        <a href="/Contactus">Contact Us</a>
+	<a onclick="showPopup()">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+	<font color="black">
+		<center><h2><img src="/static/images/heart.png" height="20px" width="20px"><i>&nbsp<u>Where Love Finds Its Match</u>..!&nbsp</i><img src="/static/images/heart.png" height="20px" width="20px"></h2></center>
+	</font>
+	<div class="slider-section">
+    	<div class="profile-card"><img src="/static/images/h3.jpeg"></div>
+    	<div class="profile-card"><img src="/static/images/h8.jpeg"></div>
+    	<div class="profile-card"><img src="/static/images/c1.jpg"></div>
+    	<div class="profile-card"><img src="/static/images/h15.jpeg"></div>
+    	<div class="profile-card"><img src="/static/images/h11.jpeg"></div>
+    	<div class="profile-card"><img src="/static/images/h14.jpeg"></div>
+	</div>
+</div>
+	<h2><center>💍 <u>Welcome to Perfect Match Matrimony</u> –Exclusive Member Area</center></h2>
+
+
+
+<!-- GRID START -->
+<div class="grid-container">
+
+    <div class="card highlight">
+        <h2>🌸 Our Commitment</h2>
+        <ul>
+	    <b>At Perfect Match Matrimony,we are dedicated to creating<br>meaningful and genuine connections.Our platform ensures:-</b>
+            <li>Verified Profiles</li>
+            <li>Privacy Protection</li>
+            <li>Secure Login</li>
+            <li>Respectfull communiction</li>
+        </ul>
+    </div>
+
+    <div class="card highlight">
+        <h2>💖 What You Can View</h2>
+        <ul>
+	    <b>As a registered member,you can view:-</b>
+            <li>Full Name & Age</li>
+            <li>Profession & Education Qualification</li>
+            <li>Background</li>
+            <li>Photo Gallery</li>
+        </ul>
+    </div>
+
+    <div class="card highlight">
+        <h2>💌 How to Connect</h2>
+        <ul>
+            <li>Browse Groom or Bride Profiles</li>
+            <li>Use advanced filters(Age,caste,Occupation)</li>
+            <li>View Profile Details</li>
+            <li>Connect with mutual approval</li>
+        </ul>
+    </div>
+
+    <div class="card highlight">
+        <h2>🔐 Privacy & Security</h2>
+        <p>
+	    <li>We value your privacy Personal</li><br>
+	    <li>Personal information is shared only with registered members</li><br>
+	    <li>All accounts are monitored to maintain a safe and respectful environment for serious matrimonial seekers</li><br>
+            <li>All accounts are monitored for safety and respect</li>
+        </p>
+    </div>
+
+    <div class="card highlight">
+        <h2>🌟 Our Vision</h2>
+        <p>
+	    Our vision is to blend traditional values with modern technology to create lifelong,happy marriages built on
+	    trust,compatibility,and mutual respect.
+        </p>
+    </div>
+
+</div>
+<!-- GRID END -->
+
+<h1><center>💍 <u>Our Successful Love Stories</u> 💕</h1></center>
+
+<div class="stories-container">
+
+    <div class="story-card">
+        <img src="/static/images/s1.jpeg">
+        <div class="couple-name">Rahul ❤️ Priya</div>
+    </div>
+
+    <div class="story-card">
+        <img src="/static/images/s2.jpeg">
+        <div class="couple-name">Amit ❤️ Sneha</div>
+    </div>
+
+    <div class="story-card">
+        <img src="/static/images/s3.jpeg">
+        <div class="couple-name">Karan ❤️ Anjali</div>
+    </div>
+
+    <div class="story-card">
+        <img src="/static/images/s4.jpeg">
+        <div class="couple-name">Rohit ❤️ Meera</div>
+    </div>
+</div>
+<div class="video-section">
+    <h1><center>💍 <u>Our Beautiful Success Stories</u> 🎥</h1></center>
+
+    <div class="video-container">
+
+        <div class="video-card">
+            <video controls>
+                <source src="/static/videos/video1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="couple-name">Rahul ❤️ Priya</div>
+        </div>
+
+        <div class="video-card">
+            <video controls>
+                <source src="/static/videos/video2.mp4" type="video/mp4">
+            </video>
+            <div class="couple-name">Amit ❤️ Sneha</div>
+        </div>
+
+        <div class="video-card">
+            <video controls>
+                <source src="/static/videos/video3.mp4" type="video/mp4">
+            </video>
+            <div class="couple-name">Karan ❤️ Anjali</div>
+        </div>
+
+    </div>
+	<!-- Popup -->
+<div class="popup" id="logoutPopup">
+    <div class="popup-content">
+        <h2>💍 Logout Successful</h2>
+        <p>You have successfully logged out from Perfect Match.</p>
+        <button class="close-btn" onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+    function showPopup() {
+        document.getElementById("logoutPopup").style.display = "flex";
+    }
+
+    function closePopup() {
+             window.location.href = "/";
+    }
+</script>
+
+<footer class="stats-footer">
+ <div class="stats-container">
+
+    <div class="stat-item">
+      <div class="stat-icon">📱</div>
+      <div class="stat-text">
+        <h3>100%</h3>
+        <p>Mobile-verified profiles</p>
+      </div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-icon">🛡️</div>
+      <div class="stat-text">
+        <h3>4 Crores+</h3>
+        <p>Customers served</p>
+      </div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-icon">🤝</div>
+      <div class="stat-text">
+        <h3>23 Years</h3>
+        <p>of successful matchmaking</p>
+      </div>
+    </div>
+  </div><br>
+    <center>© 2026 Perfect Match Matrimony | Made with 💕
+    <a href="https://www.facebook.com"><img src="/static/images/Ficon.jpg" height="30px" width="30px" align="right"></a>
+    	<a href="https://www.instagram.com"><img src="/static/images/Iicon.png" height="30px" width="30px" align="right"></a>
+	<a href="https://www.twitter.com"><img src="/static/images/Ticon.jpg" height="30px" width="30px" align="right"><br></a></center>
+</footer>
+</div>
+
+</body>
+</html>

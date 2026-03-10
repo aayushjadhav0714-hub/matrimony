@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user.name }} Profile</title>
+
+    <style>
+        input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+}
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ffe6ec, #fbd3e9);
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .profile-container {
+            background: #ffffff;
+            width: 1000px;
+            border-radius: 25px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .top-section {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            flex: 1;
+            min-width: 350px;
+            background: #fff0f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            max-width: 320px;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .profile-basic {
+            flex: 2;
+            padding: 40px;
+        }
+
+        .profile-basic h2 {
+            margin: 0;
+            font-size: 34px;
+            color: #b76e79;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            height: 3px;
+            width: 80px;
+            background: #ff4d6d;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #fff5f8;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        .info-box strong {
+            color: #b76e79;
+        }
+
+        .preferences-section {
+            background: #ffe6ec;
+            padding: 35px;
+        }
+
+        .preferences-section h3 {
+            margin-top: 0;
+            color: #b76e79;
+            font-size: 22px;
+        }
+
+        .preferences-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .preferences-box p {
+            margin: 10px 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: linear-gradient(to right, #b76e79, #ff758c);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            transform: scale(1.05);
+        }
+
+        @media(max-width: 768px) {
+            .top-section {
+                flex-direction: column;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <div class="top-section">
+
+        <div class="profile-image">
+            {% if user.pic %}
+                <img src="{{ url_for('static', filename='uploads/' + user.pic) }}" alt="Profile Image">
+            {% endif %}
+        </div>
+
+        <div class="profile-basic">
+            <h2>{{ user.name }}</h2>
+            <div class="subtitle">💍 Matrimony Profile ID: {{ user.ID }}</div>
+            <div class="divider"></div>
+
+            <div class="info-grid">
+                <div class="info-box"><strong>Date of Birth:</strong> {{ user.date }}</div>
+                <div class="info-box"><strong>Gender:</strong> {{ user.gender }}</div>
+                <div class="info-box"><strong>Marital Status:</strong> {{ user.martial_status }}</div>
+                <div class="info-box"><strong>Caste:</strong> {{ user.caste }}</div>
+                <div class="info-box"><strong>Phone:</strong> {{ user.phone }}</div>
+                <div class="info-box"><strong>Email:</strong> {{ user.email }}</div>
+                <div class="info-box"><strong>Education:</strong> {{ user.education }}</div>
+                <div class="info-box"><strong>Occupation:</strong> {{ user.occupation }}</div>
+                <div class="info-box"><strong>Address:</strong> {{ user.address }}</div>
+            </div>
+
+            <a href="{{ url_for('search') }}" class="btn-back">⬅ Back to Search</a>
+        </div>
+
+    </div>
+
+    <div class="preferences-section">
+        <h3>💖 Partner Preferences</h3>
+
+        <div class="preferences-box">
+            <p><strong>Expected Caste:</strong> {{ user.exp_caste }}</p>
+            <p><strong>Expected Occupation:</strong> {{ user.exp_occup }}</p>
+            <p><strong>Maximum Age Difference:</strong> {{ user.age_diff }} Years</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
